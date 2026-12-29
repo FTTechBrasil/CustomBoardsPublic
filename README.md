@@ -7,7 +7,7 @@
 
 Official Arduino board packages for the **TMX Tech** (formerly FT Tech) SmartNode boards. The packages keep the name `FTTech` in the Arduino IDE.
 
-Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/FTTechBrasil/Documentation/wiki/SmartNode-Boards-and-Variants).
+Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/TMXTechHQ/Documentation/wiki/SmartNode-Boards-and-Variants).
 
 ---
 
@@ -28,7 +28,7 @@ Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/FTTechBrasil/Docu
 
 ## ✨ Release 3.0.2 Highlights (Bugfix)
 
-No pin number changed. Checked against the ATSAMD51 headers and compiled for the five variants, **not tested on a board yet**.
+No pin number changed. Checked against the ATSAMD51 headers and compiled for the five variants. On a SmartNode 3S V8, uploading, USB, and the `Serial3` TX were tested; the RX and the other boards were not.
 
 *   **SmartNode 3S:** fixed `Serial3` (Click 3), PWM on PA12, PA13, PA20, PA22, and PA23, and the missing interrupts of I2C slave mode.
 *   **SmartNode 1S:** fixed `analogRead(A0)` (V1 and V0) and `attachInterrupt()` on D11.
@@ -75,7 +75,7 @@ No pin number changed. Checked against the ATSAMD51 headers and compiled for the
 
 **FTTech SAMD Boards 3.0.1** (fixed in 3.0.2)
 
-*   **SmartNode 3S, all versions:** `Serial3` (Click 3) does not communicate.
+*   **SmartNode 3S, all versions:** `Serial3` (Click 3) does not receive data (RX).
 *   **SmartNode 1S V1 and V0:** `analogRead(A0)` reads the wrong pin (PB03 instead of PA02).
 *   **SmartNode 1S and Swarm:** `attachInterrupt()` does not work on D11 (PA27, `PIN_RTC` on V1).
 
@@ -90,7 +90,7 @@ No pin number changed. Checked against the ATSAMD51 headers and compiled for the
 
 1.  Add the following URL to your **Additional Boards Manager URLs**:
     ```text
-    https://raw.githubusercontent.com/FTTechBrasil/CustomBoardsPublic/master/IndexFiles/package_fttech_index.json
+    https://raw.githubusercontent.com/TMXTechHQ/CustomBoardsPublic/master/IndexFiles/package_fttech_index.json
     ```
 2.  Search for **FTTech** in the Boards Manager and install the package for your board.
 3.  For **FTTech ESP32 Boards**, also install the `esp32` package by Espressif in the version shown in the package name (`3.3.5` for version 1.0.1).
