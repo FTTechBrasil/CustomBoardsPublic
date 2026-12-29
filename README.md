@@ -2,7 +2,7 @@
 
 ![Arduino IDE Support](https://img.shields.io/badge/Arduino-IDE%20Support-00979D?style=for-the-badge&logo=arduino&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-SAMD51%20(Cortex--M4F)-orange?style=for-the-badge)
-![Version](https://img.shields.io/badge/Release-v3.0.1-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Release-v3.0.2-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 Official Arduino board packages for the **TMX Tech** (formerly FT Tech) SmartNode boards. The packages keep the name `FTTech` in the Arduino IDE.
@@ -26,12 +26,13 @@ Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/FTTechBrasil/Docu
 
 ---
 
-## ✨ Release 3.0.1 Highlights (Bugfix)
+## ✨ Release 3.0.2 Highlights (Bugfix)
 
-*   **Surgical Pin Mapping:** Fixed critical pin assignment inconsistencies for the SmartNode 3S family.
-*   **V8 Restoration:** Expanded GPIO access up to **D53**, fully mapping Click 1-4 power controls and high-speed Serial pads.
-*   **V9 Enhancements:** Added native mapping for 32kHz Crystal, JTAG/SWD debug pins, and the dedicated `WUSB` pin.
-*   **Conflict Resolution:** Fixed Click 1 Power overlap with USB pins in V8 variant.
+No pin number changed. Checked against the ATSAMD51 headers and compiled for the five variants, **not tested on a board yet**.
+
+*   **SmartNode 3S:** fixed `Serial3` (Click 3), PWM on PA12, PA13, PA20, PA22, and PA23, and the missing interrupts of I2C slave mode.
+*   **SmartNode 1S:** fixed `analogRead(A0)` (V1 and V0) and `attachInterrupt()` on D11.
+*   **All boards:** `analogWrite()` no longer accesses invalid memory on A5 (3S) and SDA/SCL (1S, Swarm).
 
 ---
 
@@ -42,7 +43,7 @@ Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/FTTechBrasil/Docu
 | :--- | :--- | :--- | :--- |
 | **Serial1 RX/TX** | D13 / D11 | PA17 / PA16 | Click 1 |
 | **Serial2 RX/TX** | D0 / D1 | PA13 / PA12 | Click 2 |
-| **Serial3 RX/TX** | D41 / D42 | PB30 / PB31 | Click 3 (see Known Issues) |
+| **Serial3 RX/TX** | D41 / D42 | PB30 / PB31 | Click 3 (needs 3.0.2 or newer) |
 | **Serial4 RX/TX** | D9 / D16(A3) | PA07 / PA04 | Click 4 |
 | **I2C SDA / SCL** | D23 / D24 | PA22 / PA23 | Main Bus |
 | **SPI MISO/MOSI/SCK** | D25/D26/D27 | PB11/PB12/PB13 | Main Bus |
@@ -57,7 +58,7 @@ Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/FTTechBrasil/Docu
 | :--- | :--- | :--- | :--- |
 | **Serial1 RX/TX** | D13 / D7 | PA17 / PA16 | Click 1 |
 | **Serial2 RX/TX** | D0 / D1 | PA13 / PA12 | Click 2 |
-| **Serial3 RX/TX** | D9 / D10 | PB30 / PB31 | Click 3 (see Known Issues) |
+| **Serial3 RX/TX** | D9 / D10 | PB30 / PB31 | Click 3 (needs 3.0.2 or newer) |
 | **Serial4 RX/TX** | D5 / D26(A3) | PA07 / PA04 | Click 4 |
 | **I2C SDA / SCL** | D37 / D38 | PA22 / PA23 | Main Bus |
 | **SPI MISO/MOSI/SCK** | D39/D40/D41 | PB11/PB12/PB13 | Main Bus |
@@ -70,11 +71,18 @@ Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/FTTechBrasil/Docu
 
 ---
 
-## ⚠️ Known Issues in 3.0.1 (SAMD)
+## ⚠️ Known Issues
 
-*   **SmartNode 3S, all versions:** `Serial3` (Click 3) is configured with SERCOM pads that do not exist on PB30/PB31, so it does not communicate. Use another Click socket or version 2.1.0.
-*   **SmartNode 1S V1 and V0:** `analogRead(A0)` reads ADC channel 15 (PB03) instead of channel 0 (PA02).
-*   **SmartNode 1S V1:** `attachInterrupt()` does not work on D11 (`PIN_RTC`, PA27), which is set to external interrupt 13 instead of 11.
+**FTTech SAMD Boards 3.0.1** (fixed in 3.0.2)
+
+*   **SmartNode 3S, all versions:** `Serial3` (Click 3) does not communicate.
+*   **SmartNode 1S V1 and V0:** `analogRead(A0)` reads the wrong pin (PB03 instead of PA02).
+*   **SmartNode 1S and Swarm:** `attachInterrupt()` does not work on D11 (PA27, `PIN_RTC` on V1).
+
+**FTTech ESP32 Boards 1.0.1**
+
+*   **SmartNode 1S S3:** `Serial1.begin(baud)` without pins, and the names `RX1`/`TX1`, use GPIO 15/16. Always pass the pins: `Serial1.begin(9600, SERIAL_8N1, PIN_SERIAL1_RX, PIN_SERIAL1_TX)`.
+*   **SmartNode 1S S3:** the macro `ESP32` is not defined. Libraries that test `#ifdef ESP32` may not recognize the board; `ARDUINO_ARCH_ESP32` is defined.
 
 ---
 
