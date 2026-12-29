@@ -1267,6 +1267,123 @@
               "version": "1.2.1"
             }
           ]
+        },
+        {
+          "name": "FTTech SAMD Boards",
+          "architecture": "samd",
+          "version": "3.0.3",
+          "category": "Contributed",
+          "url": "https://github.com/TMXTechHQ/CustomBoardsPublic/releases/download/v3.0.3/FTTech-3.0.3.zip",
+          "archiveFileName": "FTTech-3.0.3.zip",
+          "checksum": "SHA-256:b956b6c375ea29f96794ca57d298ba92ca4c30522126efc91fb4e39232400738",
+          "size": "4487826",
+          "help": {
+            "online": "https://www.FTTech.com.br"
+          },
+          "boards": [
+            {
+              "name": "FTTech SmartNode 3S V9 (SAMD51)"
+            },
+            {
+              "name": "FTTech SmartNode 3S V8 (SAMD51)"
+            },
+            {
+              "name": "FTTech SmartNode 1S (SAMD51)"
+            },
+            {
+              "name": "FTTech SmartNode Swarm (SAMD51)"
+            },
+            {
+              "name": "FTTech SmartNode 1S (SAMD51) V0"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "FTTech",
+              "name": "arm-none-eabi-gcc",
+              "version": "9-2019q4"
+            },
+            {
+              "packager": "arduino",
+              "name": "bossac",
+              "version": "1.7.0-arduino3"
+            },
+            {
+              "packager": "arduino",
+              "name": "bossac",
+              "version": "1.8.0-48-gb176eee"
+            },
+            {
+              "packager": "arduino",
+              "name": "openocd",
+              "version": "0.10.0-arduino7"
+            },
+            {
+              "packager": "FTTech",
+              "name": "CMSIS",
+              "version": "5.4.0"
+            },
+            {
+              "packager": "arduino",
+              "name": "CMSIS-Atmel",
+              "version": "1.2.0"
+            },
+            {
+              "packager": "arduino",
+              "name": "arduinoOTA",
+              "version": "1.2.1"
+            }
+          ]
+        },
+        {
+          "name": "FTTech ESP32 Boards (requer esp32 3.3.5)",
+          "architecture": "esp32",
+          "version": "1.0.3",
+          "category": "Contributed",
+          "url": "https://github.com/TMXTechHQ/CustomBoardsPublic/releases/download/esp32-v1.0.3/FTTech-ESP32-1.0.3.zip",
+          "archiveFileName": "FTTech-ESP32-1.0.3.zip",
+          "checksum": "SHA-256:225cd3058daa6428c3305f1660042fcf7dcf683ba4a207b42df6e787a5180fd1",
+          "size": "28188",
+          "help": {
+            "online": "https://www.FTTech.com.br"
+          },
+          "boards": [
+            {
+              "name": "FTTech SmartNode 1S S3 (N8R2)"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "esp32",
+              "name": "esp32-arduino-libs",
+              "version": "idf-release_v5.5-9bb7aa84-v2"
+            },
+            {
+              "packager": "esp32",
+              "name": "esp-x32",
+              "version": "2511"
+            },
+            {
+              "packager": "esp32",
+              "name": "esp-rv32",
+              "version": "2511"
+            },
+            {
+              "packager": "esp32",
+              "name": "esptool_py",
+              "version": "5.1.0"
+            },
+            {
+              "packager": "esp32",
+              "name": "mkspiffs",
+              "version": "0.2.3"
+            },
+            {
+              "packager": "esp32",
+              "name": "mklittlefs",
+              "version": "4.0.2-db0513a"
+            }
+          ]
         }
       ],
       "tools": [

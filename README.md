@@ -2,7 +2,7 @@
 
 ![Arduino IDE Support](https://img.shields.io/badge/Arduino-IDE%20Support-00979D?style=for-the-badge&logo=arduino&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-SAMD51%20(Cortex--M4F)-orange?style=for-the-badge)
-![Version](https://img.shields.io/badge/Release-v3.0.2-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Release-v3.0.3-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 Official Arduino board packages for the **TMX Tech** (formerly FT Tech) SmartNode boards. The packages keep the name `FTTech` in the Arduino IDE.
@@ -26,9 +26,18 @@ Full pinouts and tutorials: [TMX Tech Wiki](https://github.com/TMXTechHQ/Documen
 
 ---
 
-## ✨ Release 3.0.2 Highlights (Bugfix)
+## ✨ Release Highlights
 
-No pin number changed. Checked against the ATSAMD51 headers and compiled for the five variants. On a SmartNode 3S V8, uploading, USB, and the `Serial3` TX were tested; the RX and the other boards were not.
+**FTTech SAMD Boards 3.0.3**
+
+*   **SmartNode 3S (V8 and V9):** sketches can use all the memory of the ATSAMD51J20A: 1 MB of flash and 256 KB of RAM (was 512 KB and 192 KB).
+*   Tested on a SmartNode 3S V8: 883 KB sketch, 205 KB of RAM, and `Serial3` RX/TX from 300 to 921600 bps. The other boards were only compiled.
+
+**FTTech ESP32 Boards 1.0.3**
+
+*   **SmartNode 1S S3:** `Serial1`, `RX1`, and `TX1` use GPIO 38/39 by default, and the macro `ESP32` is defined.
+
+**FTTech SAMD Boards 3.0.2** (no pin number changed)
 
 *   **SmartNode 3S:** fixed `Serial3` (Click 3), PWM on PA12, PA13, PA20, PA22, and PA23, and the missing interrupts of I2C slave mode.
 *   **SmartNode 1S:** fixed `analogRead(A0)` (V1 and V0) and `attachInterrupt()` on D11.
@@ -79,7 +88,7 @@ No pin number changed. Checked against the ATSAMD51 headers and compiled for the
 *   **SmartNode 1S V1 and V0:** `analogRead(A0)` reads the wrong pin (PB03 instead of PA02).
 *   **SmartNode 1S and Swarm:** `attachInterrupt()` does not work on D11 (PA27, `PIN_RTC` on V1).
 
-**FTTech ESP32 Boards 1.0.1**
+**FTTech ESP32 Boards 1.0.1** (fixed in 1.0.3)
 
 *   **SmartNode 1S S3:** `Serial1.begin(baud)` without pins, and the names `RX1`/`TX1`, use GPIO 15/16. Always pass the pins: `Serial1.begin(9600, SERIAL_8N1, PIN_SERIAL1_RX, PIN_SERIAL1_TX)`.
 *   **SmartNode 1S S3:** the macro `ESP32` is not defined. Libraries that test `#ifdef ESP32` may not recognize the board; `ARDUINO_ARCH_ESP32` is defined.
@@ -93,7 +102,7 @@ No pin number changed. Checked against the ATSAMD51 headers and compiled for the
     https://raw.githubusercontent.com/TMXTechHQ/CustomBoardsPublic/master/IndexFiles/package_fttech_index.json
     ```
 2.  Search for **FTTech** in the Boards Manager and install the package for your board.
-3.  For **FTTech ESP32 Boards**, also install the `esp32` package by Espressif in the version shown in the package name (`3.3.5` for version 1.0.1).
+3.  For **FTTech ESP32 Boards**, also install the `esp32` package by Espressif in the version shown in the package name (`3.3.5` for version 1.0.3).
 
 ---
 
